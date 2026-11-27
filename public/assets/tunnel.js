@@ -1,17 +1,23 @@
-// 첫 화면 3D 터널: 실제 작업 화면으로 벽을 세우고 앞으로 날아간다
+// 3D 터널: 실제 작업 화면으로 벽을 세우고 끝없이 날아간다.
+// 페이지 전체 뒤에 고정되고, 스크롤하면 더 깊이 들어간다(위로 올리면 뒤로 빠진다).
 import * as THREE from 'three';
 
 (function init(){
+  var root=document.documentElement;
   var hero=document.getElementById('top');
-  var canvas=hero&&hero.querySelector('.tn-canvas');
-  if(!canvas)return;
+  var canvas=document.querySelector('.tn-canvas');
+  if(!hero||!canvas)return;
+  var veil=document.querySelector('.tn-veil');
+  var mid=hero.querySelector('.tn-mid');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small=window.matchMedia('(max-width: 640px)').matches;
 
   var renderer;
   try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!small,powerPreference:'high-performance'})}
   catch(e){return}
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,small?1.5:1.75));
+  // WebGL이 켜졌을 때만 본문을 유리판으로 바꾼다(안 되면 지금의 단색 본문 그대로)
+  root.classList.add('tn-3d');
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
 
   var BG=0xf2f4f8;
@@ -35,32 +41,57 @@ import * as THREE from 'three';
     return new THREE.MeshBasicMaterial({map:t,alphaMap:alpha,transparent:true,side:THREE.DoubleSide});
   });
 
+  // 고리마다 따로 움직인다. 카메라 뒤로 지나간 고리는 안개 너머 맨 끝으로 돌아가므로 이음매가 보이지 않는다.
   var tunnel=new THREE.Group();scene.add(tunnel);
-  var R=5.2,RINGS=small?7:10,PER=7,GAP=4.2;
+  var R=5.2,RINGS=small?8:11,PER=7,GAP=4.2,LEN=RINGS*GAP;
+  var NEAR=8.5,FAR=NEAR-LEN; // NEAR는 카메라(z=6) 뒤, FAR는 안개가 다 덮는 거리보다 멀다
   var geo=new THREE.PlaneGeometry(3.4,2.12);
-  for(var i=0;i<RINGS;i++){for(var k=0;k<PER;k++){
-    var a=k/PER*Math.PI*2+(i%2)*0.45;
-    var m=new THREE.Mesh(geo,mats[(i*3+k)%shots.length]);
-    m.position.set(Math.cos(a)*R,Math.sin(a)*R,-i*GAP);m.lookAt(0,0,-i*GAP);tunnel.add(m);
-  }}
+  var rings=[];
+  for(var i=0;i<RINGS;i++){
+    var g=new THREE.Group();
+    for(var k=0;k<PER;k++){
+      var a=k/PER*Math.PI*2;
+      var m=new THREE.Mesh(geo,mats[(i*3+k)%shots.length]);
+      m.position.set(Math.cos(a)*R,Math.sin(a)*R,0);m.lookAt(0,0,0);g.add(m);
+    }
+    g.rotation.z=(i%2)*0.45;
+    g.userData.base=-i*GAP;
+    tunnel.add(g);rings.push(g);
+  }
+  var travel=0,vel=0;
+  function place(){
+    for(var j=0;j<rings.length;j++){
+      var z=rings[j].userData.base+travel;
+      rings[j].position.z=((z-FAR)%LEN+LEN)%LEN+FAR;
+    }
+  }
+  place();
 
+  var cw=0,ch=0;
   function size(){
-    var w=hero.clientWidth,h=hero.clientHeight;
+    var w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h||(w===cw&&h===ch))return;
+    cw=w;ch=h;
     renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
   }
   size();
-  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(!running)draw()},120)});
 
   var px=0,py=0;
   window.addEventListener('pointermove',function(e){px=e.clientX/window.innerWidth-0.5;py=e.clientY/window.innerHeight-0.5},{passive:true});
 
   function draw(){camera.lookAt(0,0,-20);renderer.render(scene,camera)}
 
-  var running=false,visible=true,last=0;
+  // 스크롤 속도만큼 더 빨리 들어간다(부드럽게 따라붙고 서서히 원래 속도로)
+  var BASE=2.4,K=0.011,MAXV=36;
+  var running=false,last=0,lastY=window.scrollY;
   function frame(ts){
     if(!running)return;
     var dt=last?Math.min((ts-last)/1000,0.05):0.016;last=ts;
-    tunnel.position.z+=2.1*dt;if(tunnel.position.z>GAP)tunnel.position.z-=GAP;
+    var y=window.scrollY,dy=y-lastY;lastY=y;
+    var target=Math.max(-MAXV,Math.min(MAXV,dy*K/dt));
+    vel+=(target-vel)*(1-Math.exp(-dt*5));
+    travel+=(BASE+vel)*dt;
+    place();
     tunnel.rotation.z+=0.048*dt;
     camera.position.x+=(px*1.4-camera.position.x)*0.05;
     camera.position.y+=(-py*1.0-camera.position.y)*0.05;
@@ -68,13 +99,35 @@ import * as THREE from 'three';
   }
   function setRun(on){
     if(reduce)on=false;
-    if(on&&!running){running=true;last=0;requestAnimationFrame(frame)}
+    if(on&&!running){running=true;last=0;lastY=window.scrollY;requestAnimationFrame(frame)}
     else if(!on){running=false}
   }
 
-  manager.onLoad=function(){hero.classList.add('tn-ready');draw();setRun(visible&&!document.hidden)};
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){visible=es[0].isIntersecting;setRun(visible&&!document.hidden)}).observe(hero);
+  // 첫 화면을 지나면 터널 위에 옅은 막을 깔고, 이름은 앞으로 지나가듯 커지며 사라진다
+  var vh=window.innerHeight,hh=hero.offsetHeight;
+  function scrollFx(){
+    var y=window.scrollY;
+    if(veil)veil.style.opacity=(Math.min(1,y/(vh*0.9))*0.45).toFixed(3);
+    if(mid&&!reduce){
+      var p=Math.min(1,Math.max(0,y/hh));
+      mid.style.transform=p?'scale('+(1+p*0.35).toFixed(4)+')':'';
+      mid.style.opacity=p?Math.max(0,1-p*1.5).toFixed(3):'';
+    }
   }
-  document.addEventListener('visibilitychange',function(){setRun(visible&&!document.hidden)});
+  var queued=false;
+  window.addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;scrollFx()})}},{passive:true});
+  scrollFx();
+
+  var rt;
+  window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){vh=window.innerHeight;hh=hero.offsetHeight;size();scrollFx();if(!running)draw()},120)});
+
+  manager.onLoad=function(){
+    // 화면에 띄우기 전에 그림과 셰이더를 GPU에 미리 올려 첫 몇 프레임의 멈칫을 없앤다
+    mats.forEach(function(mt){renderer.initTexture(mt.map)});
+    renderer.compile(scene,camera);
+    draw();
+    hero.classList.add('tn-ready');root.classList.add('tn-live');
+    setRun(!document.hidden);
+  };
+  document.addEventListener('visibilitychange',function(){setRun(!document.hidden)});
 })();

@@ -21,7 +21,7 @@ html.js .nav:not(.stuck) .nav-logo,html.js .nav:not(.stuck) .nav-menu a,.nav .na
 
 /* 첫 화면 */
 .tn{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:max(100svh,720px);overflow:hidden;background:var(--tn);color:var(--ink)}
-.tn-canvas{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%}
+.tn-canvas,.tn-veil,.tn-vig{display:none}
 .tn-fallback{position:absolute;inset:-8% -6%;z-index:-3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-content:center;opacity:.4;transform:perspective(1200px) rotateX(16deg);transition:opacity .8s}
 .tn-fallback img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:16px}
 .tn.tn-ready .tn-fallback{opacity:0}
@@ -178,7 +178,7 @@ html.js .nav:not(.stuck) .nav-logo,html.js .nav:not(.stuck) .nav-menu a,.nav .na
 #contact{position:relative;overflow:hidden;padding-bottom:0;background:var(--acc);color:#fff}
 #contact .sec-title{color:#fff}
 #contact .sec-desc{color:#e3e9ff}
-.ct-mail{display:block;width:max-content;max-width:100%;margin-top:clamp(36px,5vw,64px);font-family:var(--num);font-size:clamp(30px,6.2vw,92px);font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em;text-decoration-color:#ffffff66;transition:text-decoration-color .25s}
+.ct-mail{display:block;width:max-content;max-width:100%;margin-top:clamp(36px,5vw,64px);font-family:var(--num);font-size:clamp(30px,5.2vw,80px);font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em;text-decoration-color:#ffffff66;transition:text-decoration-color .25s}
 .ct-mail:hover{text-decoration-color:#fff}
 #contact .c-grid{margin-top:clamp(40px,5vw,64px)}
 #contact .c-grid a{border-radius:24px;background:var(--acc-d)}
@@ -212,4 +212,36 @@ html.js .nav:not(.stuck) .nav-logo,html.js .nav:not(.stuck) .nav-menu a,.nav .na
 @media (prefers-reduced-motion:reduce){
   .tn-run,.tn-in,.tn-stats li{animation:none}
   #archiving .arch-card,#archiving .arch-card:hover{transform:none}
+}
+
+/* 터널이 페이지 끝까지 이어진다 (2026-11-27 2차): WebGL이 켜졌을 때(html.tn-3d)만.
+   터널은 화면에 고정되고, 본문은 그 위를 지나가는 유리판이 된다. */
+html.tn-3d{--gut:clamp(10px,2.6vw,40px);--panel-r:clamp(28px,3vw,44px);background:var(--tn)}
+html.tn-3d body{background:transparent}
+html.tn-3d .tn-canvas{display:block;position:fixed;inset:0;z-index:-3;width:100%;height:100vh;height:100lvh;opacity:0;transition:opacity .9s var(--ease)}
+html.tn-3d.tn-live .tn-canvas{opacity:1}
+html.tn-3d .tn-veil{display:block;position:fixed;inset:0;z-index:-2;background:var(--tn);opacity:0;pointer-events:none}
+html.tn-3d .tn-vig{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--tn) 0,#f2f4f800 120px),linear-gradient(0deg,var(--tn) 0,#f2f4f8cc 14%,#f2f4f800 44%)}
+html.tn-3d .tn{background:transparent}
+html.tn-3d .tn:before,html.tn-3d .tn:after{display:none}
+html.tn-3d .tn-mid{transform-origin:50% 45%;will-change:transform,opacity}
+html.tn-3d .nav.stuck{background:#ffffffc7;-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px)}
+
+/* 유리판 */
+html.tn-3d .tn-band{width:calc(100% - 2 * var(--gut));max-width:1240px;margin-inline:auto;border-radius:var(--panel-r);background:#ffffffeb}
+html.tn-3d .sec,html.tn-3d .sec-gray,html.tn-3d #projects,html.tn-3d #skills{background:transparent}
+html.tn-3d .sec{padding:clamp(20px,3vw,48px) 0 0}
+html.tn-3d .sec>.wrap{width:calc(100% - 2 * var(--gut));max-width:1240px;margin-inline:auto;padding:clamp(48px,7vw,112px) clamp(18px,5vw,80px);border-radius:var(--panel-r);background:#ffffffeb}
+html.tn-3d #projects .pj,html.tn-3d #projects .grid.g3 .card,html.tn-3d #skills .rule{background:var(--s1)}
+html.tn-3d #projects .pj-meta,html.tn-3d #projects .fact,html.tn-3d #skills .rule-row:nth-child(even){background:#fff}
+html.tn-3d #contact{width:calc(100% - 2 * var(--gut));max-width:1240px;margin:clamp(20px,3vw,48px) auto 0;border-radius:var(--panel-r) var(--panel-r) 0 0;background:#2f55ffeb}
+html.tn-3d #contact>.wrap{padding-inline:clamp(18px,5vw,80px)}
+html.tn-3d .ft-name{font-size:min(31vw,400px)}
+@media (max-width:640px){html.tn-3d .ct-mail{font-size:7vw}html.tn-3d #projects .pj{padding:20px}}
+@media (min-width:981px) and (hover:hover){
+  html.tn-3d .tn-band,html.tn-3d .sec>.wrap{background:#ffffffcc;-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+  html.tn-3d #contact{background:#2f55ffdb;-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+}
+@media (prefers-reduced-motion:reduce){
+  html.tn-3d .tn-canvas{transition:none}
 }
