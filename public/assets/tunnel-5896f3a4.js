@@ -1,5 +1,5 @@
 // 3D 터널: 실제 작업 화면으로 벽을 세우고 끝없이 날아간다.
-// 페이지 전체 뒤에 고정되고, 스크롤하면 더 깊이 들어간다(위로 올리면 뒤로 빠진다).
+// 화면에 고정되고, 스크롤하면 더 깊이 들어가다가 본문이 시작되기 전에 안개 속으로 사라진다(본문 뒤에서는 멈춘다).
 import * as THREE from 'three';
 
 (function init(){
@@ -13,11 +13,14 @@ import * as THREE from 'three';
   var small=window.matchMedia('(max-width: 640px)').matches;
 
   var renderer;
-  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!small,powerPreference:'high-performance'})}
+  // 안티에일리어싱은 끈다: 2배 화면에서 프레임을 크게 떨어뜨리고(400프레임 중 45개가 33ms 초과),
+  // 카드 테두리는 아래 둥근 모서리 그림이 부드럽게 처리한다.
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:false,powerPreference:'high-performance'})}
   catch(e){return}
   // WebGL이 켜졌을 때만 본문을 유리판으로 바꾼다(안 되면 지금의 단색 본문 그대로)
   root.classList.add('tn-3d');
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  // 화면 배율 그대로 그린다(1.5배로 그려 늘리면 작은 글씨가 움직이며 지글거린다). 최대 2배.
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
 
   var BG=0xf2f4f8;
@@ -27,10 +30,10 @@ import * as THREE from 'three';
   var camera=new THREE.PerspectiveCamera(small?70:58,1,0.1,200);
   camera.position.set(0,0,6);
 
-  // 둥근 모서리
+  // 둥근 모서리. 가장자리 2px를 비워 두어 테두리가 계단 없이 부드럽게 사라지게 한다.
   var ac=document.createElement('canvas');ac.width=320;ac.height=200;
   var ag=ac.getContext('2d');ag.fillStyle='#000';ag.fillRect(0,0,320,200);ag.fillStyle='#fff';
-  var r=14;ag.beginPath();ag.moveTo(r,0);ag.arcTo(320,0,320,200,r);ag.arcTo(320,200,0,200,r);ag.arcTo(0,200,0,0,r);ag.arcTo(0,0,320,0,r);ag.fill();
+  var r=14,x0=2,y0=2,x1=318,y1=198;ag.beginPath();ag.moveTo(x0+r,y0);ag.arcTo(x1,y0,x1,y1,r);ag.arcTo(x1,y1,x0,y1,r);ag.arcTo(x0,y1,x0,y0,r);ag.arcTo(x0,y0,x1,y0,r);ag.fill();
   var alpha=new THREE.CanvasTexture(ac);
 
   var manager=new THREE.LoadingManager();
@@ -97,17 +100,22 @@ import * as THREE from 'three';
     camera.position.y+=(-py*1.0-camera.position.y)*0.05;
     draw();requestAnimationFrame(frame);
   }
+  var fogged=false,ready=false; // fogged: 본문 구간이라 막이 터널을 다 덮었으니 그리지 않는다
   function setRun(on){
-    if(reduce)on=false;
+    if(reduce||fogged||!ready)on=false;
     if(on&&!running){running=true;last=0;lastY=window.scrollY;requestAnimationFrame(frame)}
     else if(!on){running=false}
   }
 
-  // 첫 화면을 지나면 터널 위에 옅은 막을 깔고, 이름은 앞으로 지나가듯 커지며 사라진다
+  // 첫 화면을 지나는 동안 터널이 안개(배경색)에 묻히고, 이름은 앞으로 지나가듯 커지며 사라진다.
+  // 본문이 시작될 때는 터널이 완전히 가려진다(본문 뒤에서 움직이면 어지럽다는 지적, 2026-11-27).
   var vh=window.innerHeight,hh=hero.offsetHeight;
   function scrollFx(){
     var y=window.scrollY;
-    if(veil)veil.style.opacity=(Math.min(1,y/(vh*0.9))*0.45).toFixed(3);
+    var v=Math.min(1,Math.max(0,y/(hh*0.85)));
+    if(veil)veil.style.opacity=v<1?v.toFixed(3):'1';
+    var f=v>=1;
+    if(f!==fogged){fogged=f;setRun(!document.hidden)}
     if(mid&&!reduce){
       var p=Math.min(1,Math.max(0,y/hh));
       mid.style.transform=p?'scale('+(1+p*0.35).toFixed(4)+')':'';
@@ -127,7 +135,7 @@ import * as THREE from 'three';
     renderer.compile(scene,camera);
     draw();
     hero.classList.add('tn-ready');root.classList.add('tn-live');
-    setRun(!document.hidden);
+    ready=true;setRun(!document.hidden);
   };
   document.addEventListener('visibilitychange',function(){setRun(!document.hidden)});
 })();
