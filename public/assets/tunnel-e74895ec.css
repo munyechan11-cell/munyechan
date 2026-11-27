@@ -42,14 +42,14 @@ html.js .nav:not(.stuck) .nav-logo,html.js .nav:not(.stuck) .nav-menu a,.nav .na
 .tn-stats{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:20px 32px}
 .tn-stats li{animation:tnIn .8s var(--ease) both;animation-delay:calc(600ms + var(--i,0) * 80ms)}
 .tn-stats b{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:820;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
-.tn-stats span{display:block;max-width:17ch;margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink3)}
+.tn-stats span{display:block;max-width:17ch;margin-top:6px;font-size:14px;line-height:1.45;font-weight:500;color:var(--ink2)}
 .tn-in{animation:tnIn .9s var(--ease) both;animation-delay:var(--d,0s)}
 @keyframes tnIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 /* 수상, 선발 띠 */
 .tn-band{overflow:hidden;padding:clamp(24px,3vw,40px) 0 0;background:#fff}
 .tn-run{display:flex;width:max-content;animation:tnRun 70s linear infinite}
-.tn-band:hover .tn-run,.tn-band:focus-within .tn-run,.tn-band.is-paused .tn-run{animation-play-state:paused}
+.tn-band.is-paused .tn-run{animation-play-state:paused}
 .tn-run ul{display:flex;flex:none}
 .tn-run li{display:flex;align-items:center;white-space:nowrap;font-size:clamp(22px,2.6vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.2;color:var(--ink)}
 .tn-run li:after{content:"";flex:none;width:.3em;height:.3em;margin:0 .7em;border-radius:50%;background:var(--acc)}
@@ -100,8 +100,8 @@ html.js .nav:not(.stuck) .nav-logo,html.js .nav:not(.stuck) .nav-menu a,.nav .na
 #about .grid.g2 .card .card-role{grid-column:3;grid-row:1/span 2;margin:0;font-size:15px;line-height:1.55}
 #about .grid.g2 .card p:last-child{grid-column:2;grid-row:2;margin-top:2px;font-size:16px;line-height:1.65}
 #about .grid.g3{gap:clamp(40px,4vw,64px) clamp(32px,3.4vw,56px);margin-top:44px}
-#about .grid.g3 .card{padding:0;border-radius:0;background:none}
-#about .grid.g3 .card-num{font-size:clamp(40px,4.4vw,68px);font-weight:820;letter-spacing:-.045em;line-height:1.05}
+#about .grid.g3 .card{padding:0;border-radius:0;background:none;container-type:inline-size}
+#about .grid.g3 .card-num{font-size:clamp(34px,3.6vw,56px);font-size:min(15cqi,64px);white-space:nowrap;font-weight:820;letter-spacing:-.045em;line-height:1.05}
 #about .grid.g3 .card p:not(.card-num){margin-top:14px;font-size:16px;line-height:1.7}
 
 /* 프로젝트 */
@@ -224,6 +224,9 @@ html.tn-3d .tn-veil{display:block;position:fixed;inset:0;z-index:-2;background:v
 html.tn-3d .tn-vig{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--tn) 0,#f2f4f800 120px),linear-gradient(0deg,var(--tn) 0,#f2f4f8cc 14%,#f2f4f800 44%)}
 html.tn-3d .tn{background:transparent}
 html.tn-3d .tn:before,html.tn-3d .tn:after{display:none}
+/* 첫 화면 글씨 뒤 안개: 터널 카드가 지나가도 글이 읽힌다 */
+html.tn-3d .tn-lead,html.tn-3d .tn-stats{position:relative}
+html.tn-3d .tn-lead:before,html.tn-3d .tn-stats:before{content:"";position:absolute;inset:-6px -14px;z-index:-1;border-radius:28px;background:#f2f4f8d9;box-shadow:0 0 44px 30px #f2f4f8d9;pointer-events:none}
 html.tn-3d .tn-mid{transform-origin:50% 45%}
 
 /* 유리판 */
