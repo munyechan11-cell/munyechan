@@ -80,31 +80,39 @@ import * as THREE from 'three';
   size();
 
   var px=0,py=0;
-  window.addEventListener('pointermove',function(e){px=e.clientX/window.innerWidth-0.5;py=e.clientY/window.innerHeight-0.5},{passive:true});
+  window.addEventListener('pointermove',function(e){var W=window.innerWidth||1,H=window.innerHeight||1;px=e.clientX/W-0.5;py=e.clientY/H-0.5},{passive:true});
 
   function draw(){camera.lookAt(0,0,-20);renderer.render(scene,camera)}
 
   // 스크롤 속도만큼 더 빨리 들어간다(부드럽게 따라붙고 서서히 원래 속도로)
   var BASE=2.4,K=0.011,MAXV=36;
-  var running=false,last=0,lastY=window.scrollY;
+  // 2026-11-27 고침: 탭을 숨겼다 돌아오면 멈춰 있던 프레임 예약과 새 예약이 겹쳐 같은 시각에 두 번 불렸고,
+  // 그때 dt=0으로 나눠 NaN이 생겨 터널이 영영 사라졌다. 예약은 하나만 두고, dt가 0이면 건너뛰고, 값이 깨지면 되돌린다.
+  var running=false,last=0,lastY=window.scrollY,rafId=0;
   function frame(ts){
     if(!running)return;
-    var dt=last?Math.min((ts-last)/1000,0.05):0.016;last=ts;
+    rafId=requestAnimationFrame(frame);
+    var dt=last?(ts-last)/1000:0.016;last=ts;
+    if(!(dt>0))return;
+    if(dt>0.05)dt=0.05;
     var y=window.scrollY,dy=y-lastY;lastY=y;
     var target=Math.max(-MAXV,Math.min(MAXV,dy*K/dt));
     vel+=(target-vel)*(1-Math.exp(-dt*5));
+    if(!isFinite(vel))vel=0;
     travel+=(BASE+vel)*dt;
+    if(!isFinite(travel))travel=0;
     place();
     tunnel.rotation.z+=0.048*dt;
     camera.position.x+=(px*1.4-camera.position.x)*0.05;
     camera.position.y+=(-py*1.0-camera.position.y)*0.05;
-    draw();requestAnimationFrame(frame);
+    if(!isFinite(camera.position.x)||!isFinite(camera.position.y)){camera.position.x=0;camera.position.y=0}
+    draw();
   }
   var fogged=false,ready=false; // fogged: 본문 구간이라 막이 터널을 다 덮었으니 그리지 않는다
   function setRun(on){
     if(reduce||fogged||!ready)on=false;
-    if(on&&!running){running=true;last=0;lastY=window.scrollY;requestAnimationFrame(frame)}
-    else if(!on){running=false}
+    if(on&&!running){running=true;last=0;lastY=window.scrollY;cancelAnimationFrame(rafId);rafId=requestAnimationFrame(frame)}
+    else if(!on&&running){running=false;cancelAnimationFrame(rafId)}
   }
 
   // 첫 화면을 지나는 동안 터널이 안개(배경색)에 묻히고, 이름은 앞으로 지나가듯 커지며 사라진다.
@@ -112,12 +120,13 @@ import * as THREE from 'three';
   var vh=window.innerHeight,hh=hero.offsetHeight;
   function scrollFx(){
     var y=window.scrollY;
-    var v=Math.min(1,Math.max(0,y/(hh*0.75))); // 수상 띠 글씨가 지나갈 때쯤 터널이 거의 다 묻히도록
-    if(veil)veil.style.opacity=v<1?v.toFixed(3):'1';
+    var v=Math.min(1,Math.max(0,y/((hh||1)*0.75))); // 수상 띠 글씨가 지나갈 때쯤 터널이 거의 다 묻히도록
+    // 맨 위에서도 막을 15% 깔아 작업 화면이 '약간 희미하게' 보이게 한다(2026-11-27 본인 요청)
+    if(veil)veil.style.opacity=v<1?(0.15+0.85*v).toFixed(3):'1';
     var f=v>=1;
     if(f!==fogged){fogged=f;setRun(!document.hidden)}
     if(mid&&!reduce){
-      var p=Math.min(1,Math.max(0,y/hh));
+      var p=Math.min(1,Math.max(0,y/(hh||1)));
       mid.style.transform=p?'scale('+(1+p*0.35).toFixed(4)+')':'';
       mid.style.opacity=p?Math.max(0,1-p*1.5).toFixed(3):'';
     }
