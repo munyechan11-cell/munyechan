@@ -230,7 +230,11 @@ html.tn-3d .tn-lead:before,html.tn-3d .tn-stats:before{content:"";position:absol
 html.tn-3d .tn-mid{transform-origin:50% 45%}
 
 /* 유리판 */
-html.tn-3d .tn-band{width:calc(100% - 2 * var(--gut));max-width:1240px;margin-inline:auto;border-radius:var(--panel-r);background:#fff}
+html.tn-3d .tn-band{background:transparent} /* 틀 없이 글씨만 (2026-11-27 본인 지시) */
+/* 틀이 없으니 글자 둘레에만 배경색 번짐을 둬서 뒤 터널 위에서도 읽히게 한다 */
+html.tn-3d .tn-run li,html.tn-3d .tn-note p{text-shadow:0 0 6px var(--tn),0 0 16px var(--tn),0 0 28px var(--tn)}
+html.tn-3d .tn-pause{background:#fff}
+html.tn-3d .tn-pause:hover{background:var(--s2)}
 html.tn-3d .sec,html.tn-3d .sec-gray,html.tn-3d #projects,html.tn-3d #skills{background:transparent}
 html.tn-3d .sec{padding:clamp(20px,3vw,48px) 0 0}
 html.tn-3d .sec>.wrap{width:calc(100% - 2 * var(--gut));max-width:1240px;margin-inline:auto;padding:clamp(48px,7vw,112px) clamp(18px,5vw,80px);border-radius:var(--panel-r);background:#fff}

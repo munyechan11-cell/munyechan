@@ -112,7 +112,7 @@ import * as THREE from 'three';
   var vh=window.innerHeight,hh=hero.offsetHeight;
   function scrollFx(){
     var y=window.scrollY;
-    var v=Math.min(1,Math.max(0,y/(hh*0.85)));
+    var v=Math.min(1,Math.max(0,y/(hh*0.75))); // 수상 띠 글씨가 지나갈 때쯤 터널이 거의 다 묻히도록
     if(veil)veil.style.opacity=v<1?v.toFixed(3):'1';
     var f=v>=1;
     if(f!==fogged){fogged=f;setRun(!document.hidden)}
