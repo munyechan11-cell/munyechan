@@ -1,4 +1,29 @@
+# Search engines and AI search, answer and training crawlers are all welcome.
 User-agent: *
+Allow: /
+
+# Named explicitly so the intent is clear to each AI crawler.
+# OpenAI: ChatGPT search, training, user-triggered fetches
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: ChatGPT-User
+# Anthropic: Claude search, training, user-triggered fetches
+User-agent: Claude-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+# Google: Gemini training and grounding token (Search itself uses Googlebot)
+User-agent: Google-Extended
+User-agent: Googlebot
+# Microsoft Bing and Copilot
+User-agent: Bingbot
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+# Apple Intelligence
+User-agent: Applebot-Extended
+# Naver, Daum
+User-agent: Yeti
+User-agent: Daum
 Allow: /
 
 Sitemap: https://munyechan.vercel.app/sitemap.xml

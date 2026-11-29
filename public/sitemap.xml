@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://munyechan.vercel.app/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://munyechan.vercel.app/og.png</image:loc></image:image>
+    <image:image><image:loc>https://munyechan.vercel.app/profile.jpg</image:loc></image:image>
+    <image:image><image:loc>https://munyechan.vercel.app/work/yeongil.jpg</image:loc></image:image>
+    <image:image><image:loc>https://munyechan.vercel.app/work/ocean.webp</image:loc></image:image>
+    <image:image><image:loc>https://munyechan.vercel.app/work/locallink.webp</image:loc></image:image>
+    <image:image><image:loc>https://munyechan.vercel.app/work/seorim.webp</image:loc></image:image>
+    <image:image><image:loc>https://munyechan.vercel.app/work/skillprint.webp</image:loc></image:image>
+    <image:image><image:loc>https://munyechan.vercel.app/work/gyeol.webp</image:loc></image:image>
+    <image:image><image:loc>https://munyechan.vercel.app/work/youngduck.webp</image:loc></image:image>
   </url>
 </urlset>

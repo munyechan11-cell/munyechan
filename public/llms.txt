@@ -1,0 +1,73 @@
+# 문예찬 (Yechan Mun) 포트폴리오
+
+> 문예찬(Yechan Mun)은 한동대학교 글로벌리더십학부 1학년이고, FDE와 PM으로 일하려는 학생입니다. FDE(Forward Deployed Engineer)는 현장에 들어가 문제를 재고, 빨리 만들어 검증한 뒤 넘겨주는 엔지니어입니다. 만든 것들에 공통으로 적용한 규칙은 "AI는 초안까지만 만들고, 확정은 사람과 서버가 한다"입니다.
+
+이 파일은 https://munyechan.vercel.app/ 의 내용을 AI 검색과 답변 도구가 읽기 쉽게 줄인 것입니다. 원문과 다르면 원문이 맞습니다. 마지막 갱신 2026-11-29.
+
+팀 성과와 본인 기여를 나눠 적었습니다. "팀 단위"라고 적힌 수상은 팀이 받은 것입니다.
+
+## 기본 정보
+
+- 이름: 문예찬 (Yechan Mun)
+- 소속: 한동대학교 글로벌리더십학부(GLS) 1학년, 2학년부터 경영과 AI 복수전공 예정
+- 직함: 포스코청암재단 포스코비전장학생 (2026.08~), IMC 기술경영학회 부학회장 (2026.08~), 창업팀 INSPIRIDGE 보안 총괄 (2026.10~), AI'M 학회 학회원 (2026.09~)
+- 지망: FDE, PM
+- 근무: 인턴과 파트타임 제안을 받고 있습니다. 즉시 근무 가능하고, 2028년 입대 예정이라 입대 전까지 가능합니다.
+- 연락: munyechan11@gmail.com, LinkedIn https://www.linkedin.com/in/munyechan11
+
+## 대표 프로젝트
+
+- [SB-Prophet](https://munyechan.vercel.app/#projects): 조선업 제조사 공장 1곳의 외국인 근로자 안전교육 플랫폼. PM 겸 단독 구현(디자인 보조 참여), 2026.07~ 파일럿 운영 중. 일부 라인에 등록된 근로자 104명 중 103명이 법정 안전교육을 받지 않은 것을 현장에서 세는 데서 시작해, 6주 만에 11개 언어를 지원하고 오프라인에서도 돌아가는 플랫폼을 배포했습니다. 이후 고객이 대상을 공장 전 직원 약 900명으로 넓혔고, 고객사 안전팀 보고 기준 이수율은 약 97%입니다. 시작 때 수치(104명 중 103명 미교육)와 분모가 다르고, 97%는 고객 집계입니다. AI 경로 12개 모두 폴백이 있어 API 키 없이도 동작합니다. 로컬 AI 메이커스랩 26-1 최종 발표회 최우수상(팀 단위, 12팀 중 2위).
+- [해양 생태 변화 대응 공모전 공식 플랫폼](https://ocean-contest-2026.vercel.app/): 2026 공모전(주최 행정안전부, 주관 경북시민재단, 협력 한동대학교)의 한국어와 영어 공식 사이트, 접수, 관리자 화면, 블라인드 예심 채점, 집계, 수상자 발표를 혼자 개발했습니다. 참가 300명+, 심사 작품 355점, 수상 19건. 기획에는 참여했고 PM은 다른 팀원입니다. 공식 인스타그램도 4주 동안 혼자 운영했습니다(게시물 22건, 누적 조회 118,000회+, 게시물별 조회를 더한 최소치).
+- SOINBRIDGE, Workridge: 창업팀 INSPIRIDGE의 상담 연결 서비스와 사내 업무 도구. 보안 총괄로 보안 감사와 레드팀 점검을 하고, 라이브 긴급 보안 수정 2건(PR 2건)을 반영했습니다. 공격 시험은 합성 복제본에서만 합니다. 팀 성과: 2026 DU-Build UP 창업캠프 최우수상, 「90일울산」 부울경 청년 창업부트캠프 2기 선발, 모두의 창업 프로젝트 2차 1라운드 진출.
+- [영일소반](https://yeongil-soban.vercel.app/): 포항 시장 반찬과 어판장 재료로 차리는 로컬 도시락 브랜드(하우스더웨더). 개발자(운영 실무 겸)로 운영 양식 22종과 브랜드 웹앱 시안을 만들었습니다. 웹앱은 시안이라 주문과 결제가 연결돼 있지 않습니다. 팀은 모두의 창업 프로젝트 2차 로컬트랙 1라운드에 진출했습니다.
+- [로컬링크 (LocalLink)](https://hanbae-omega.vercel.app): 지역 소규모 식품업체 공동 수출 플랫폼 시제품. 2026 Genspark AI × 한동대 글로컬 비즈니스 AI 캡스톤 당일 하루에 화면 29개 웹 시제품을 만들어 배포했습니다. 우수상(팀 단위, 2위). 결제와 배송은 모의입니다.
+- 가게살림: 외식 운영 ERP, IMC 기술경영학회 팀 프로젝트. Google Play 정식 출시, 한동대 RISE 창업 밸류업 트랙 선정. 본인 범위는 AI/OCR 도메인이고, 영수증과 POS 화면 사진에서 매출을 뽑는 추출 파이프라인 3종을 설계하고 구현했습니다.
+- [서림_학교생활 적응 도우미](https://seorim-maum-on.vercel.app/privacy): 지역아동센터 아동의 학교생활 체크인과 담당자 리포트 도구. 서림 PBL 팀 개발 담당. LLM을 쓰지 않고 9개 영역 질문 트리로 만들었고, 아동 대상 조사 4회와 센터 최종 피드백을 반영해 배포했습니다(2026.11.16). 2026.11.16까지 이름은 '마음온'이었습니다.
+- [스킬프린트](https://skillprint-student.vercel.app): 한동대학교 창의융합교육원 역량 증명서 발급 시스템. 프로덕트 설계와 구현 담당. 채용 판단에 쓰이는 문서라 LLM 없이 규칙 엔진과 문장별 출처 역추적으로 만들었습니다. 테스트 937건 전수 통과.
+
+## 개인 프로젝트
+
+- [결 (Gyeol)](https://theta-sepia.vercel.app): 1인 개발 매장 운영 클라우드. 파일럿 매장 2곳, 성과를 확인한 뒤 결제하는 후불형으로 합의.
+- [Quant Engine](https://github.com/munyechan11-cell/invest): 1인 설계와 구현 알고리즘 트레이딩 엔진. 테스트 2,656건 중 2,654건 통과(2026-09-24 재실행). 모의 운영 중이라 수익 성과는 없습니다.
+- [돌봄상담](https://dolbom-sangdam.vercel.app): 지역아동센터 직원용 자연어 행정 도우미(tool-use 7종). 위험 감지는 규칙 사전, 판단은 사람.
+- [ESG슐랭](https://esg-sul.vercel.app): 지역 ESG 게임화 플랫폼. 파트너 카페 3곳과 제휴.
+- [Young Duck](https://young-duck.vercel.app): 2026 지역문제해결 아이디어톤(경북 영덕) 참가작, 외국인 자유여행자용 4개 언어 웹 시제품.
+
+## 수상, 선발, 연구
+
+개인:
+- 포스코청암재단 포스코비전장학생 선발 (2026.08)
+- 로컬 AI 메이커스랩 26-1 팀 내 우수 팀원 선발 (2026.08, 선정 사유: PM 겸 단독 개발)
+- 한국장학재단 대학생 청소년 AI 교육지원사업 멘토 선발 (2026.10)
+- IPACT 2026 국내 학술대회 논문 제2저자 (2026.06, 국제문화기술진흥원)
+
+팀 단위:
+- 로컬 AI 메이커스랩 26-1 최종 발표회 최우수상 (2026.08.13, 12팀 중 2위, SB-Prophet)
+- 2026 Genspark AI × 한동대 글로컬 비즈니스 AI 캡스톤 우수상 (2026.11.07, 2위, 로컬링크)
+- 2026 DU-Build UP 창업캠프 최우수상 (2026.11, INSPIRIDGE, 대표와 2인 출전)
+- 「90일울산」 부울경 청년 창업부트캠프 2기 선발 (2026.11, 주관 인액터스, 후원 현대해상, INSPIRIDGE)
+- 모두의 창업 프로젝트 2차 1라운드 진출 (2026.10, 중소벤처기업부, INSPIRIDGE와 영일소반 두 팀)
+
+## 일하는 방식
+
+- AI는 초안까지만 만들고, 확정은 사람과 서버가 합니다. 9개 프로젝트에 같은 규칙을 적용했습니다.
+- 구현에는 AI 코딩 에이전트를 씁니다. 도메인 모델, 권한 구조, 장애와 폴백 시나리오, 배포를 멈추는 기준은 직접 정합니다.
+- 기술: NestJS, FastAPI, Prisma, PostgreSQL, Supabase, Firebase, React, Next.js, TypeScript, PWA, Capacitor. 보안은 승인 게이트, 감사 로그, 행 단위 보안(RLS), HMAC, ECDSA 서명.
+
+## English summary
+
+Yechan Mun is a first-year undergraduate at Handong Global University (Global Leadership School) and a POSCO Vision Scholar (POSCO TJ Park Foundation), aiming to work as a Forward Deployed Engineer and Product Manager: go to the site, count what is actually broken, build the smallest thing that survives there, and hand it over. The rule across all of the work below: AI drafts, humans and servers confirm.
+
+- Multilingual frontline safety platform (SB-Prophet), product manager and sole developer: at one shipbuilding manufacturer's plant, Yechan counted 103 of 104 registered workers without required safety training. The platform went live on site in six weeks with 11 languages. The client later widened it to the plant's full workforce of about 900 people, and the client's safety team reports about 97% completion. That is a different denominator from the 104 workers counted at the start.
+- Official platform for a 2026 citizen contest on marine ecosystem change, hosted by Korea's Ministry of the Interior and Safety: sole developer. 300+ participants, 355 judged works, 19 awards.
+- Security lead at the startup team INSPIRIDGE (since Oct 2026).
+- Team awards (won as a team, not individually): Local AI Makers Lab 26-1 final demo day, 최우수상, 2nd of 12 teams; Genspark AI × Handong Glocal Business AI Capstone, 우수상, 2nd place; 2026 DU-Build UP Startup Camp, 최우수상.
+- Contact: munyechan11@gmail.com, https://www.linkedin.com/in/munyechan11, https://github.com/munyechan11-cell
+
+## 링크
+
+- [포트폴리오 사이트](https://munyechan.vercel.app/)
+- [LinkedIn](https://www.linkedin.com/in/munyechan11)
+- [GitHub](https://github.com/munyechan11-cell)
+- [노션 포트폴리오](https://artistic-barber-402.notion.site/PM-3ae2321cbf878145bd04ca842679e8dc)
