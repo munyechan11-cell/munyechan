@@ -1,6 +1,6 @@
 # 문예찬 (Yechan Mun) 포트폴리오
 
-> 문예찬(Yechan Mun)은 한동대학교 글로벌리더십학부 1학년이고, FDE와 PM으로 일하려는 학생입니다. FDE(Forward Deployed Engineer)는 현장에 들어가 문제를 재고, 빨리 만들어 검증한 뒤 넘겨주는 엔지니어입니다. 만든 것들에 공통으로 적용한 규칙은 "AI는 초안까지만 만들고, 확정은 사람과 서버가 한다"입니다.
+> 문예찬(Yechan Mun)은 한동대학교 AI·컴퓨터공학심화 전공 1학년이고, FDE와 PM으로 일하려는 학생입니다. FDE(Forward Deployed Engineer)는 현장에 들어가 문제를 재고, 빨리 만들어 검증한 뒤 넘겨주는 엔지니어입니다. 만든 것들에 공통으로 적용한 규칙은 "AI는 초안까지만 만들고, 확정은 사람과 서버가 한다"입니다.
 
 이 파일은 https://munyechan.vercel.app/ 의 내용을 AI 검색과 답변 도구가 읽기 쉽게 줄인 것입니다. 원문과 다르면 원문이 맞습니다. 마지막 갱신 2026-11-29.
 
@@ -9,7 +9,7 @@
 ## 기본 정보
 
 - 이름: 문예찬 (Yechan Mun)
-- 소속: 한동대학교 글로벌리더십학부(GLS) 1학년, 2학년부터 AI·컴퓨터공학심화 전공
+- 소속: 한동대학교 AI·컴퓨터공학심화 전공 1학년 (2026.12 전공 확정, 학부는 1학년 글로벌리더십학부, 2학년부터 AI컴퓨터전자공학부)
 - 직함: 포스코청암재단 포스코비전장학생 (2026.08~), IMC 기술경영학회 부학회장 (2026.08~), 창업팀 INSPIRIDGE 보안 총괄 (2026.10~), AI'M 학회 학회원 (2026.09~)
 - 지망: FDE, PM
 - 근무: 2027년 1월 입대, 2028년 7월 전역 예정. 인턴과 파트타임은 전역 뒤부터 가능합니다.
@@ -57,7 +57,7 @@
 
 ## English summary
 
-Yechan Mun is a first-year undergraduate at Handong Global University (Global Leadership School) and a POSCO Vision Scholar (POSCO TJ Park Foundation), aiming to work as a Forward Deployed Engineer and Product Manager: go to the site, count what is actually broken, build the smallest thing that survives there, and hand it over. The rule across all of the work below: AI drafts, humans and servers confirm.
+Yechan Mun is a first-year undergraduate in Artificial Intelligence, Computer Science and Engineering at Handong Global University and a POSCO Vision Scholar (POSCO TJ Park Foundation), aiming to work as a Forward Deployed Engineer and Product Manager: go to the site, count what is actually broken, build the smallest thing that survives there, and hand it over. The rule across all of the work below: AI drafts, humans and servers confirm.
 
 - Multilingual frontline safety platform (SB-Prophet), product manager and sole developer: at one shipbuilding manufacturer's plant, Yechan counted 103 of 104 registered workers without required safety training. The platform went live on site in six weeks with 11 languages. The client later widened it to the plant's full workforce of about 900 people, and the client's safety team reports about 97% completion. That is a different denominator from the 104 workers counted at the start.
 - Official platform for a 2026 citizen contest on marine ecosystem change, hosted by Korea's Ministry of the Interior and Safety: sole developer. 300+ participants, 355 judged works, 19 awards.
